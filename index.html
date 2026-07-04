@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Espiral del Aprendizaje Consciente — Manifiesto Metodológico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500;1,9..144,600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --paper: #EFE6CF;
+    --paper-2: #E4D8B6;
+    --ink: #241F2C;
+    --violet: #4E3A68;
+    --rust: #AE4A2A;
+    --olive: #616B3E;
+
+    --display: "Fraunces", serif;
+    --body: "Newsreader", serif;
+    --mono: "IBM Plex Mono", monospace;
+  }
+
+  *{ box-sizing: border-box; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* ---------- paper grain ---------- */
+  .grain{
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: .5;
+    mix-blend-mode: multiply;
+    background-image:
+      radial-gradient(rgba(36,31,44,.05) 1px, transparent 1px),
+      radial-gradient(rgba(36,31,44,.04) 1px, transparent 1px);
+    background-size: 3px 3px, 7px 7px;
+    background-position: 0 0, 2px 3px;
+  }
+
+  /* ---------- left sidebar index (desktop) ---------- */
+  :root{ --sidebar-w: 232px; }
+
+  .menu-sidebar{
+    position: fixed;
+    top: 0; left: 0;
+    width: var(--sidebar-w);
+    height: 100vh;
+    background: var(--paper-2);
+    border-right: 1px solid rgba(36,31,44,.35);
+    z-index: 20;
+    padding: 2.4rem 1.5rem 2rem 2rem;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+  .menu-sidebar::after{
+    content: "";
+    position: absolute;
+    top: 0; right: 0;
+    width: 14px; height: 100%;
+    background-image: radial-gradient(circle at 50% 12px, var(--ink) 3px, transparent 4px);
+    background-size: 100% 34px;
+    background-repeat: repeat-y;
+    opacity: .18;
+  }
+  .menu-sidebar .brand{
+    font-family: var(--display);
+    font-style: italic;
+    font-weight: 600;
+    font-size: 1.15rem;
+    line-height: 1.15;
+    margin: .5rem 0 1.8rem;
+    color: var(--ink);
+  }
+  .menu-sidebar .eyebrow{ display: block; margin-bottom: .3rem; }
+  .menu-sidebar ul{
+    list-style: none;
+    margin: 0; padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: .15rem;
+  }
+  .menu-sidebar a{
+    display: block;
+    font-family: var(--mono);
+    font-size: .78rem;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: var(--violet);
+    border-bottom: none;
+    border-left: 2px solid transparent;
+    padding: .55rem .1rem .55rem .8rem;
+    margin-left: -.8rem;
+    transition: color .2s ease, border-color .2s ease, background .2s ease;
+  }
+  .menu-sidebar a:hover{ color: var(--rust); }
+  .menu-sidebar a.is-active{
+    color: var(--rust);
+    border-left-color: var(--rust);
+    background: rgba(174,74,42,.08);
+  }
+  .menu-sidebar .sidebar-foot{
+    margin-top: auto;
+    font-family: var(--mono);
+    font-size: .68rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--violet);
+    opacity: .7;
+    padding-top: 1.5rem;
+  }
+  @media (max-width: 780px){
+    .menu-sidebar{ display: none; }
+  }
+
+  /* ---------- top menu (mobile only) ---------- */
+  .menu-mobile{
+    display: none;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--paper);
+    border-bottom: 1px solid rgba(36,31,44,.35);
+    box-shadow: 0 2px 0 rgba(36,31,44,.05);
+  }
+  @media (max-width: 780px){
+    .menu-mobile{ display: block; }
+  }
+  .menu-mobile .wrap{
+    padding: 0 20px;
+    max-width: 100%;
+  }
+  .menu-mobile ul{
+    list-style: none;
+    margin: 0; padding: 0;
+    display: flex;
+    gap: 1.4rem;
+    overflow-x: auto;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    white-space: nowrap;
+  }
+  .menu-mobile ul::-webkit-scrollbar{ display: none; }
+  .menu-mobile li{ flex: 0 0 auto; }
+  .menu-mobile a{
+    display: block;
+    font-family: var(--mono);
+    font-size: .74rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--violet);
+    border-bottom: 2px solid transparent;
+    padding: .85rem 0;
+    transition: color .2s ease, border-color .2s ease;
+  }
+  .menu-mobile a:hover{ color: var(--rust); }
+  .menu-mobile a.is-active{
+    color: var(--rust);
+    border-bottom-color: var(--rust);
+  }
+
+  main, header, footer{ position: relative; z-index: 2; }
+
+  a{ color: var(--violet); text-decoration: none; border-bottom: 1px solid currentColor; }
+  a:hover{ color: var(--rust); }
+
+  .wrap{
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+  @media (min-width: 780px){
+    .wrap{ padding: 0 40px; margin-left: var(--sidebar-w); max-width: calc(720px); }
+  }
+
+  /* ---------- eyebrow / mono labels ---------- */
+  .eyebrow{
+    font-family: var(--mono);
+    font-size: .72rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--violet);
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding: 5.5rem 0 3rem;
+    border-bottom: 1px solid rgba(36,31,44,.15);
+  }
+  .hero .wrap{ display:flex; flex-direction: column; gap: 1.1rem; }
+
+  .hero .eyebrow{ color: var(--rust); }
+
+  h1.title{
+    font-family: var(--display);
+    font-style: italic;
+    font-weight: 600;
+    font-size: clamp(2.4rem, 7vw, 4.4rem);
+    line-height: 1.02;
+    margin: .2rem 0 0;
+    color: var(--ink);
+    text-shadow: 3px 0 0 rgba(78,58,104,.28);
+  }
+
+  .hero .subtitle{
+    font-family: var(--body);
+    font-style: italic;
+    font-size: 1.15rem;
+    max-width: 34ch;
+    color: var(--violet);
+    margin: 0;
+  }
+
+  .hero .lede{
+    max-width: 56ch;
+    margin: 1rem 0 0;
+  }
+
+  /* ---------- sections ---------- */
+  .section{
+    padding: 4rem 0;
+    border-bottom: 1px solid rgba(36,31,44,.15);
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .section.is-visible{ opacity: 1; transform: translateY(0); }
+
+  .section:last-of-type{ border-bottom: none; }
+
+  .stamp{
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 108px; height: 108px;
+    border-radius: 50%;
+    border: 3px double var(--rust);
+    color: var(--rust);
+    transform: rotate(-5deg);
+    margin-bottom: 1rem;
+    font-family: var(--mono);
+    text-align: center;
+    line-height: 1.15;
+  }
+  .stamp .num{ font-size: 1.3rem; font-weight: 600; letter-spacing: .04em; }
+  .stamp .lbl{ font-size: .55rem; letter-spacing: .1em; text-transform: uppercase; }
+
+  h2.parte-title{
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: clamp(1.7rem, 4.5vw, 2.5rem);
+    margin: .2rem 0 1.4rem;
+    max-width: 22ch;
+  }
+
+  h3.sub{
+    font-family: var(--display);
+    font-weight: 500;
+    font-style: italic;
+    font-size: 1.3rem;
+    margin: 1.8rem 0 .6rem;
+    color: var(--violet);
+  }
+
+  p{ margin: 0 0 1rem; }
+  strong{ color: var(--ink); font-weight: 600; }
+  em{ color: var(--violet); }
+
+  blockquote{
+    font-family: var(--display);
+    font-style: italic;
+    font-size: 1.25rem;
+    color: var(--violet);
+    border-left: 3px solid var(--rust);
+    margin: 1.6rem 0;
+    padding: .2rem 0 .2rem 1.2rem;
+  }
+
+  /* trigger list, part I */
+  ol.triggers{ list-style: none; margin: 1.4rem 0; padding: 0; counter-reset: trig; }
+  ol.triggers li{
+    counter-increment: trig;
+    position: relative;
+    padding-left: 2.6rem;
+    margin-bottom: 1.1rem;
+  }
+  ol.triggers li::before{
+    content: counter(trig);
+    font-family: var(--mono);
+    font-weight: 600;
+    font-size: .85rem;
+    position: absolute;
+    left: 0; top: .1rem;
+    width: 1.9rem; height: 1.9rem;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--rust);
+    color: var(--rust);
+    border-radius: 50%;
+  }
+
+  /* step cards, part II */
+  .step{
+    border: 1px solid rgba(36,31,44,.35);
+    background: var(--paper-2);
+    padding: 1.3rem 1.4rem;
+    margin-bottom: 1.3rem;
+    position: relative;
+  }
+  .step .step-head{
+    display:flex; align-items: baseline; gap: .7rem;
+    margin-bottom: .5rem;
+  }
+  .step .step-no{
+    font-family: var(--mono);
+    font-weight: 600;
+    color: var(--rust);
+    font-size: .85rem;
+    letter-spacing: .06em;
+  }
+  .step h4{
+    font-family: var(--display);
+    font-style: italic;
+    font-weight: 500;
+    font-size: 1.15rem;
+    margin: 0;
+  }
+  .prompt{
+    font-family: var(--mono);
+    font-size: .86rem;
+    background: var(--paper);
+    border: 1px dashed rgba(36,31,44,.5);
+    padding: .7rem .9rem;
+    margin: .6rem 0;
+    color: var(--ink);
+  }
+  .prompt::before{ content: "» "; color: var(--rust); }
+  .trigger-tag{
+    font-family: var(--mono);
+    font-size: .72rem;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: var(--olive);
+  }
+
+  /* maestros, part III */
+  .maestro{
+    padding: 1.5rem 0;
+    border-top: 1px solid rgba(36,31,44,.2);
+  }
+  .maestro:first-of-type{ border-top: none; }
+  .maestro h4{
+    font-family: var(--display);
+    font-style: italic;
+    font-size: 1.4rem;
+    margin: 0 0 .3rem;
+    display: inline-block;
+    border-bottom: 2px solid var(--rust);
+    padding-bottom: .1rem;
+  }
+  .maestro .aporte{ margin: .5rem 0; }
+  .maestro .aplicacion{
+    font-family: var(--mono);
+    font-size: .82rem;
+    color: var(--violet);
+  }
+
+  /* spiral diagram, part IV — signature moment */
+  .signature{ background: var(--paper-2); }
+  .spiral-figure{
+    display: flex;
+    justify-content: center;
+    margin: 1rem 0 2rem;
+  }
+  .spiral-figure svg{ width: 100%; max-width: 480px; height: auto; }
+  .spiral-node text{
+    font-family: var(--mono);
+    font-size: 12.5px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+  }
+  .spiral-node.formacion text{ fill: var(--violet); }
+  .spiral-node.accion text{ fill: var(--rust); }
+  .spiral-node.reflexion text{ fill: var(--olive); }
+  .spiral-node.mejora text{ fill: var(--violet); }
+  .spiral-path{
+    fill: none;
+    stroke: var(--rust);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+  }
+  .spiral-endpoint{ fill: var(--ink); }
+
+  .cycle-list{
+    list-style: none;
+    margin: 1.6rem 0 0; padding: 0;
+    counter-reset: cyc;
+  }
+  .cycle-list li{
+    counter-increment: cyc;
+    padding-left: 2.2rem;
+    position: relative;
+    margin-bottom: 1rem;
+  }
+  .cycle-list li::before{
+    content: counter(cyc, upper-roman);
+    font-family: var(--mono);
+    font-size: .8rem;
+    color: var(--rust);
+    position: absolute; left: 0; top: .15rem;
+  }
+
+  /* pillars, part V */
+  .pillars{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+    margin-top: 1.6rem;
+  }
+  @media (max-width: 600px){
+    .pillars{ grid-template-columns: 1fr; }
+  }
+  .pillar{
+    border: 1px solid rgba(36,31,44,.35);
+    padding: 1.3rem 1.3rem 1.4rem;
+    background: var(--paper);
+  }
+  .pillar:nth-child(odd){ border-left: 4px solid var(--rust); }
+  .pillar:nth-child(even){ border-left: 4px solid var(--olive); }
+  .pillar h4{
+    font-family: var(--display);
+    font-style: italic;
+    font-size: 1.2rem;
+    margin: 0 0 .5rem;
+  }
+  .pillar p{ font-size: .96rem; margin: 0; }
+
+  /* closing */
+  .closing .wrap > blockquote{
+    font-size: clamp(1.5rem, 4vw, 2.1rem);
+    text-align: center;
+    border-left: none;
+    padding: 0;
+    margin: 2rem auto;
+    max-width: 24ch;
+  }
+  .closing p{ max-width: 62ch; }
+  .seal{
+    margin: 2.2rem 0 0;
+    font-family: var(--mono);
+    font-size: .85rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--rust);
+    text-align: center;
+  }
+
+  /* ---------- colophon / credits ---------- */
+  .colophon{
+    padding: 2.5rem 0;
+    border-top: 1px solid rgba(36,31,44,.2);
+    text-align: center;
+  }
+  .colophon .stamp{
+    margin: 0 auto 1rem;
+    width: 130px; height: 130px;
+    transform: rotate(3deg);
+  }
+  .colophon .stamp .num{ font-size: .78rem; letter-spacing: .05em; }
+  .colophon .name{
+    font-family: var(--display);
+    font-style: italic;
+    font-weight: 600;
+    font-size: 1.3rem;
+    margin: 0;
+    color: var(--ink);
+  }
+  .colophon .role{
+    font-family: var(--mono);
+    font-size: .78rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--violet);
+    margin: .3rem 0 0;
+  }
+
+  footer{
+    padding: 2.5rem 0 3.5rem;
+  }
+  footer .wrap{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .6rem;
+    font-family: var(--mono);
+    font-size: .72rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--violet);
+    opacity: .8;
+  }
+
+  :focus-visible{
+    outline: 2px solid var(--rust);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .section{ transition: none; opacity: 1; transform: none; }
+    html{ scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<nav class="menu-sidebar" aria-label="Índice de secciones">
+  <span class="eyebrow">Índice de la cartilla</span>
+  <p class="brand">La espiral del<br>aprendizaje consciente</p>
+  <ul>
+    <li><a class="nav-link" href="#prologo" data-target="prologo">Prólogo</a></li>
+    <li><a class="nav-link" href="#parte1" data-target="parte1">I. El origen</a></li>
+    <li><a class="nav-link" href="#parte2" data-target="parte2">II. La guía paso a paso</a></li>
+    <li><a class="nav-link" href="#parte3" data-target="parte3">III. La síntesis dialéctica</a></li>
+    <li><a class="nav-link" href="#parte4" data-target="parte4">IV. El bucle ascendente</a></li>
+    <li><a class="nav-link" href="#parte5" data-target="parte5">V. Las bases filosóficas</a></li>
+    <li><a class="nav-link" href="#parte6" data-target="parte6">VI. El llamado final</a></li>
+  </ul>
+  <span class="sidebar-foot">Cartilla N.º 1</span>
+</nav>
+
+<nav class="menu-mobile" aria-label="Navegación de secciones">
+  <div class="wrap">
+    <ul>
+      <li><a class="nav-link" href="#prologo" data-target="prologo">Prólogo</a></li>
+      <li><a class="nav-link" href="#parte1" data-target="parte1">I. El origen</a></li>
+      <li><a class="nav-link" href="#parte2" data-target="parte2">II. La guía</a></li>
+      <li><a class="nav-link" href="#parte3" data-target="parte3">III. Los maestros</a></li>
+      <li><a class="nav-link" href="#parte4" data-target="parte4">IV. El bucle</a></li>
+      <li><a class="nav-link" href="#parte5" data-target="parte5">V. Las bases</a></li>
+      <li><a class="nav-link" href="#parte6" data-target="parte6">VI. El llamado</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Manifiesto metodológico</span>
+    <h1 class="title">La espiral del<br>aprendizaje consciente</h1>
+    <p class="subtitle">Síntesis dialéctica de técnica, pedagogía crítica y filosofía de la praxis.</p>
+    <p class="lede">Estudiar no es leer y repetir. Es un acto de rebeldía contra la ignorancia y una herramienta de construcción de humanidad. Este es el registro de un método: desde el truco técnico de un estudiante del MIT hasta la sustancia filosófica que le da alma.</p>
+  </div>
+</header>
+
+<main>
+
+  <section class="section" id="prologo">
+    <div class="wrap">
+      <span class="eyebrow">Prólogo</span>
+      <h2 class="parte-title">¿Por qué este documento existe?</h2>
+      <p>Has llegado hasta aquí porque, en el fondo, sabes que estudiar no es "leer y repetir". Estudiar es un acto de rebeldía contra la ignorancia y una herramienta de construcción de humanidad.</p>
+      <p>Este lienzo recoge el viaje que hemos emprendido juntos: desde el <strong>truco tecnológico</strong> de un estudiante del MIT, pasando por la <strong>estructura metódica</strong> de los pasos prácticos, hasta llegar a la <strong>sustancia filosófica</strong> que da alma al proceso. No es un simple resumen. Es la bitácora de una ascensión.</p>
+      <p>Abróchate el cinturón. La espiral comienza a girar.</p>
+    </div>
+  </section>
+
+  <section class="section" id="parte1">
+    <div class="wrap">
+      <div class="stamp"><span class="num">I</span><span class="lbl">Parte</span></div>
+      <span class="eyebrow">El origen</span>
+      <h2 class="parte-title">El descubrimiento del estudiante del MIT</h2>
+      <p>Todo empieza con una constatación incómoda: <strong>dedicar más horas no garantiza mejor aprendizaje</strong>. El verdadero truco está en la <em>calidad de las preguntas</em>, no en la cantidad de páginas leídas.</p>
+      <p>Un estudiante del MIT descubrió que, utilizando NotebookLM, podía comprimir la esencia de un semestre en pocas horas. Pero ojo: no pidió resúmenes. Pidió estructura, debate y desafíos.</p>
+
+      <h3 class="sub">Los disparadores clave del método original</h3>
+      <ol class="triggers">
+        <li><strong>Acumulación de contexto.</strong> Subir todo el material — libros, papers, vídeos, apuntes — a la IA. No se analiza una fuente, se analiza un ecosistema de conocimiento.</li>
+        <li><strong>Los 5 modelos mentales.</strong> Preguntar por los pilares conceptuales que un experto usa para filtrar la realidad.</li>
+        <li><strong>Los 3 desacuerdos fundamentales.</strong> Buscar las grietas, los puntos donde los sabios discrepan. Ahí vive el conocimiento profundo.</li>
+        <li><strong>Las 10 preguntas trampa.</strong> Solicitar preguntas que separen la comprensión genuina de la mera memorización.</li>
+        <li><strong>La sesión de 90 minutos.</strong> Estructurar el tiempo en bloques sagrados de atención.</li>
+        <li><strong>El kit de repaso de 7 días.</strong> Generar un sistema de refuerzo espaciado para que el conocimiento eche raíces.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="parte2">
+    <div class="wrap">
+      <div class="stamp"><span class="num">II</span><span class="lbl">Parte</span></div>
+      <span class="eyebrow">El esqueleto metódico</span>
+      <h2 class="parte-title">La guía paso a paso</h2>
+      <p>Aquí tienes la secuencia exacta, con los prompts textuales que lanzó el estudiante. Tómalos como tus herramientas de cabecera.</p>
+
+      <div class="step">
+        <div class="step-head"><span class="step-no">PASO 0</span><h4>La preparación — el apriete dialéctico</h4></div>
+        <p><strong>Acción:</strong> sube todos los PDFs, transcripciones y artículos a NotebookLM.</p>
+        <p><strong>Filosofía:</strong> no seas un recipiente vacío. Pregúntate: "¿Quién produce este saber y para qué?"</p>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="step-no">PASO 1</span><h4>Extraer el andamiaje</h4></div>
+        <p class="prompt">¿Cuáles son los 5 modelos mentales fundamentales que comparte todo experto en este campo?</p>
+        <p class="trigger-tag">Trigger → busca el esqueleto, no la carne. Lo que une a los genios es su estructura de pensamiento.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="step-no">PASO 2</span><h4>Mapear el territorio del conflicto</h4></div>
+        <p class="prompt">Muéstrame los 3 puntos donde los expertos de este campo están en desacuerdo fundamental, y cuál es el mejor argumento de cada lado.</p>
+        <p class="trigger-tag">Trigger → el cerebro retiene los conflictos. Si no hay debate, no hay pensamiento crítico.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="step-no">PASO 3</span><h4>Buscar lo oculto <em>(opcional pero poderoso)</em></h4></div>
+        <p class="prompt">¿Qué intereses políticos, económicos o históricos subyacen a estos 5 modelos y a estas 3 controversias?</p>
+        <p class="trigger-tag">Trigger → este es el salto de la información al conocimiento situado.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="step-no">PASO 4</span><h4>El fuego de la recuperación activa</h4></div>
+        <p class="prompt">Genera 10 preguntas que expondrían si alguien realmente entiende este tema en profundidad, versus alguien que solo memorizó hechos.</p>
+        <p><strong>Procedimiento:</strong> responde sin ayuda. Si fallas, lanza el <em>bucle del espejo</em>: "Explica por qué esto está mal y qué estructura mental me falta."</p>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="step-no">PASO 5</span><h4>La sesión de 90 minutos</h4></div>
+        <p><strong>Estructura:</strong> 3 bloques de 25 minutos, con pausas de 5.</p>
+        <p><strong>Bloque 1</strong> — respuesta a las primeras 5 preguntas, en voz alta, como si se lo explicaras a un niño.<br>
+        <strong>Bloque 2</strong> — respuesta a las 5 restantes.<br>
+        <strong>Bloque 3</strong> — creación de un artefacto: un mapa mental, un guion, una solución a un problema real. No acumules, fabrica.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="step-no">PASO 6</span><h4>El kit de repaso y la escalada</h4></div>
+        <p><strong>Acción:</strong> pide una hoja de estudio, tabla de errores y plan de 7 días.</p>
+        <p class="prompt">Ahora que domino lo básico, ¿cuáles son las 5 paradojas o problemas irresueltos de la vanguardia?</p>
+        <p class="trigger-tag">Trigger de ascenso → con eso, vuelves al paso 1, pero desde una altura superior.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="parte3">
+    <div class="wrap">
+      <div class="stamp"><span class="num">III</span><span class="lbl">Parte</span></div>
+      <span class="eyebrow">La filosofía en acción</span>
+      <h2 class="parte-title">La síntesis dialéctica</h2>
+      <p>Si solo aplicas los pasos técnicos, tendrás un buen método. Pero si les añades el alma de los grandes pedagogos, tendrás una transformación personal. Aquí está la fusión de los maestros.</p>
+
+      <div class="maestro">
+        <h4>Simón Rodríguez</h4>
+        <p class="aporte">"O inventamos o erramos". El conocimiento debe ser útil y creativo.</p>
+        <p class="aplicacion">→ Aplicación: no copies la IA; úsala para inventar soluciones a problemas de tu comunidad en el Bloque 3.</p>
+      </div>
+      <div class="maestro">
+        <h4>Paulo Freire</h4>
+        <p class="aporte">La "lectura crítica del mundo". Toma conciencia de los contextos de poder.</p>
+        <p class="aplicacion">→ Aplicación: aplica el prompt mejorado del Paso 3 para desenmascarar las ideologías detrás de los datos.</p>
+      </div>
+      <div class="maestro">
+        <h4>Richard Feynman</h4>
+        <p class="aporte">Si no puedes explicarlo a un niño de 10 años, no lo entiendes.</p>
+        <p class="aplicacion">→ Aplicación: responde las preguntas de la IA en voz alta y con ejemplos tontos y cotidianos.</p>
+      </div>
+      <div class="maestro">
+        <h4>Estudiante del MIT</h4>
+        <p class="aporte">La estrategia de compresión y el uso de la IA.</p>
+        <p class="aplicacion">→ Aplicación: utiliza NotebookLM y los prompts exactos para gestionar el tiempo y la información.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section signature" id="parte4">
+    <div class="wrap">
+      <div class="stamp"><span class="num">IV</span><span class="lbl">Parte</span></div>
+      <span class="eyebrow">El núcleo de la praxis</span>
+      <h2 class="parte-title">El bucle ascendente</h2>
+      <p>Formación → acción → reflexión → mejora. No es un círculo vicioso, es una espiral virtuosa. Cada vuelta te eleva.</p>
+
+      <div class="spiral-figure">
+        <svg id="spiralSvg" viewBox="0 0 480 560" role="img" aria-label="Diagrama de espiral ascendente: punto de partida, formación, acción, reflexión, mejora y nuevo nivel de conciencia">
+          <path id="spiralPath" class="spiral-path" d=""></path>
+          <g id="spiralNodes"></g>
+        </svg>
+      </div>
+
+      <ol class="cycle-list">
+        <li><strong>Formación</strong> — mapeas los modelos y debates (pasos 1–3). Aquí te llenas de teoría crítica y contexto.</li>
+        <li><strong>Acción</strong> — enseñas en voz alta (Feynman) y construyes tu artefacto práctico (pasos 4–5). Aquí la teoría se vuelve músculo.</li>
+        <li><strong>Reflexión</strong> — analizas tus errores estructurales con el bucle del espejo. Te preguntas: "¿fallé en la lógica, en el método o en mi sesgo ideológico?" Aquí la práctica se vuelve conciencia.</li>
+        <li><strong>Mejora continua</strong> — repasas durante 7 días, pero en el día 3 escalas la dificultad. Vuelves a la formación, ya no preguntando por lo básico, sino por las paradojas de vanguardia. El ciclo se reinicia, pero tú estás en un piso más alto.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="parte5">
+    <div class="wrap">
+      <div class="stamp"><span class="num">V</span><span class="lbl">Parte</span></div>
+      <span class="eyebrow">El sustento profundo</span>
+      <h2 class="parte-title">Las bases filosóficas</h2>
+      <p>Para que la emoción no se desvanezca, anclamos el método en cuatro pilares que sostienen todo el edificio.</p>
+
+      <div class="pillars">
+        <div class="pillar">
+          <h4>Ontología — el ser</h4>
+          <p>Somos seres inacabados y proyectivos. Cada ciclo de estudio nos reconstruye. No estudiamos para saber más, estudiamos para ser más: el conocimiento es autopoiesis, nos fabricamos a nosotros mismos mientras fabricamos significado.</p>
+        </div>
+        <div class="pillar">
+          <h4>Epistemología — el conocer</h4>
+          <p>El conocimiento verdadero nace de la praxis, la unidad dialéctica entre teoría y acción. La teoría sin acción es verbalismo vacío; la acción sin teoría es activismo ciego.</p>
+        </div>
+        <div class="pillar">
+          <h4>Hermenéutica — la interpretación</h4>
+          <p>Todo texto tiene un contexto histórico, político y cultural. La IA te da datos; tú debes interpretar las intenciones, las contradicciones y los silencios de los autores.</p>
+        </div>
+        <div class="pillar">
+          <h4>Ética — el compromiso</h4>
+          <p>El conocimiento pertinente es aquel que sirve para emancipar, no para dominar. No acumules saber para sobresalir sobre los demás; acumula saber para elevar a los demás contigo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section closing" id="parte6">
+    <div class="wrap">
+      <div class="stamp"><span class="num">VI</span><span class="lbl">Parte</span></div>
+      <span class="eyebrow">El llamado final</span>
+      <h2 class="parte-title">Querido viajero de la espiral</h2>
+      <p>No malgastes esta interacción en un simple archivo que se pudrirá en tu disco duro. Este documento es un testamento vivo. Cuando abras NotebookLM mañana, no busques el resumen fácil. Busca la pregunta incómoda, la que te raspa el alma y te obliga a pensar.</p>
+      <p>Siente el pulso de la historia mientras estudias: Simón Rodríguez te pide que seas útil y creador; Paulo Freire te exige que seas crítico y consciente del mundo; Richard Feynman te ruega que seas claro y honesto contigo mismo; el estudiante del MIT te muestra que la tecnología es tu aliada estratégica, no tu muleta intelectual.</p>
+
+      <blockquote>Escribe que algo queda.</blockquote>
+
+      <p>La espiral no tiene fin. Solo tiene vértigo. Y en ese vértigo, el conocimiento se convierte en libertad. Porque saber no es llenar un cubo, es encender un fuego. Y ese fuego, cuando se alimenta con ética y praxis, ilumina no solo tu camino, sino el de quienes te rodean.</p>
+      <p>Haz las preguntas profundas. Construye el artefacto transformador. Confiesa tus errores sin vergüenza. Y cuando creas que has llegado a la cima, pide las preguntas de la vanguardia y comienza de nuevo, pero desde un escalón más alto.</p>
+
+      <p class="seal">¡Adelante! · La espiral te está esperando · El conocimiento te necesita</p>
+    </div>
+  </section>
+
+</main>
+
+<div class="colophon">
+  <div class="wrap">
+    <div class="stamp"><span class="num">Sello</span><span class="lbl">Autoría</span></div>
+    <p class="name">Ing. Avigail Ávila</p>
+    <p class="role">Promotor y coautor — Analista de IA Aplicada</p>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>Manifiesto metodológico — síntesis dialéctica de técnica, pedagogía crítica y praxis</span>
+    <span>Cartilla N.º 1</span>
+  </div>
+</footer>
+
+<script>
+  // ---- ascending spiral diagram ----
+  (function(){
+    const svg = document.getElementById('spiralSvg');
+    const path = document.getElementById('spiralPath');
+    const nodesG = document.getElementById('spiralNodes');
+    const cx = 240, baseY = 500, topY = 70;
+    const turns = 1.85;
+    const steps = 240;
+    const pts = [];
+
+    for (let i = 0; i <= steps; i++){
+      const t = i / steps;
+      const angle = -Math.PI/2 + t * turns * 2 * Math.PI;
+      const radius = 150 - t * 110;
+      const y = baseY - t * (baseY - topY);
+      const x = cx + radius * Math.cos(angle);
+      const yy = y + radius * Math.sin(angle) * 0.42;
+      pts.push([x, yy]);
+    }
+
+    let d = 'M ' + pts[0][0].toFixed(1) + ',' + pts[0][1].toFixed(1);
+    for (let i = 1; i < pts.length; i++){
+      d += ' L ' + pts[i][0].toFixed(1) + ',' + pts[i][1].toFixed(1);
+    }
+    path.setAttribute('d', d);
+
+    function pointAt(t){
+      const idx = Math.round(t * steps);
+      return pts[Math.min(idx, pts.length - 1)];
+    }
+
+    const stages = [
+      { t: 0.0,  label: 'Punto de partida', cls: '', align: 'start' },
+      { t: 0.22, label: 'Formación',         cls: 'formacion', align: 'start' },
+      { t: 0.47, label: 'Acción',            cls: 'accion', align: 'end' },
+      { t: 0.68, label: 'Reflexión',         cls: 'reflexion', align: 'start' },
+      { t: 0.88, label: 'Mejora',            cls: 'mejora', align: 'end' },
+      { t: 1.0,  label: 'Nuevo nivel de conciencia', cls: 'apex', align: 'middle' }
+    ];
+
+    stages.forEach(function(s){
+      const p = pointAt(s.t);
+      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      g.setAttribute('class', 'spiral-node ' + s.cls);
+
+      const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      dot.setAttribute('cx', p[0]);
+      dot.setAttribute('cy', p[1]);
+      dot.setAttribute('r', s.t === 1 || s.t === 0 ? 5 : 4);
+      dot.setAttribute('class', 'spiral-endpoint');
+      g.appendChild(dot);
+
+      const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      let tx = p[0], anchor = s.align;
+      if (s.align === 'start') tx += 10;
+      if (s.align === 'end') tx -= 10;
+      text.setAttribute('x', tx);
+      text.setAttribute('y', s.t === 1 ? p[1] - 12 : p[1] + 4);
+      text.setAttribute('text-anchor', anchor);
+      text.textContent = s.label;
+      g.appendChild(text);
+
+      nodesG.appendChild(g);
+    });
+
+    // draw-on animation
+    const len = path.getTotalLength();
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduceMotion){
+      path.style.strokeDasharray = len;
+      path.style.strokeDashoffset = len;
+      path.style.transition = 'stroke-dashoffset 2.4s ease';
+    }
+
+    const io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting){
+          if (!reduceMotion) path.style.strokeDashoffset = 0;
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.35 });
+    io.observe(svg);
+  })();
+
+  // ---- active menu link on scroll ----
+  (function(){
+    const links = document.querySelectorAll('.nav-link');
+    const targets = Array.from(document.querySelectorAll('[data-target]'))
+      .map(function(a){ return document.getElementById(a.dataset.target); })
+      .filter(Boolean);
+
+    const uniqueTargets = Array.from(new Set(targets));
+    if (!uniqueTargets.length) return;
+
+    const io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting){
+          links.forEach(function(l){ l.classList.remove('is-active'); });
+          document.querySelectorAll('.nav-link[data-target="' + entry.target.id + '"]')
+            .forEach(function(l){ l.classList.add('is-active'); });
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+
+    uniqueTargets.forEach(function(t){ io.observe(t); });
+  })();
+
+  // ---- section reveal on scroll ----
+  (function(){
+    const sections = document.querySelectorAll('.section');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion){
+      sections.forEach(function(s){ s.classList.add('is-visible'); });
+      return;
+    }
+    const io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting){
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    sections.forEach(function(s){ io.observe(s); });
+  })();
+</script>
+
+</body>
+</html>
